@@ -1,0 +1,58 @@
+pool 1366 (320 v2 + 1046 ext)
+parsed cell lines: {'Vero': np.int64(421), 'HEL': np.int64(330), 'unknown': np.int64(223), 'BSC-1': np.int64(99), 'HFF': np.int64(94), 'E6SM': np.int64(43), 'BSC-40': np.int64(35), 'HeLa': np.int64(28), 'LungFib': np.int64(23), 'PRK': np.int64(15), 'BGM': np.int64(12), 'A549': np.int64(11)}
+parsed VACV strain: {'unspecified': np.int64(969), 'Copenhagen': np.int64(234), 'Lister': np.int64(98), 'IHD': np.int64(44), 'Tiantan': np.int64(14), 'WR': np.int64(7)}
+v2 'unknown' cell: 0 / 320
+  [skeleton-grouped] seed 42
+  [skeleton-grouped] seed 7
+  [skeleton-grouped] seed 2024
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+  [cellline-grouped] seed 42
+  [cellline-grouped] seed 7
+  [cellline-grouped] seed 2024
+
+=== raw-SI MSE on v2 rows (ratio = const/model; >1 better) ===
+              cv             model         mse  ratio  mse_no_outlier  ratio_no_outlier  mean_pred  sigma_pred
+skeleton-grouped              base 4191563.706  1.033      141255.609             2.743     61.601     218.936
+skeleton-grouped             +cell 4168708.326  1.038      118404.837             3.272     79.229     308.031
+skeleton-grouped      +cell+strain 4187994.722  1.033      145148.964             2.669    114.546     462.919
+skeleton-grouped +cell_lgb_feature 4182380.022  1.035      136265.438             2.843     60.030     198.318
+  source-grouped              base 4104505.452  1.055       45163.646             7.940     67.716     402.089
+  source-grouped             +cell 4133706.539  1.048       74750.800             4.797     92.846     604.087
+  source-grouped      +cell+strain 4325044.578  1.001      270792.888             1.324    134.420     901.552
+  source-grouped +cell_lgb_feature 4106666.201  1.055       46717.771             7.676     66.140     382.586
+cellline-grouped              base 4220468.893  1.027      173852.172             1.803     25.518     124.062
+cellline-grouped             +cell 4220468.893  1.027      173852.172             1.803     25.518     124.062
+cellline-grouped      +cell+strain 4216027.093  1.028      173142.375             1.810     26.935     124.230
+cellline-grouped +cell_lgb_feature 4217877.766  1.027      166339.689             1.884     23.909     151.086
+
+=== HEADLINE, outlier-excluded, by scheme ===
+  base                 source 7.940 | skeleton 2.743 | cellline 1.803
+  +cell                source 4.797 | skeleton 3.272 | cellline 1.803
+  +cell+strain         source 1.324 | skeleton 2.669 | cellline 1.810
+  +cell_lgb_feature    source 7.676 | skeleton 2.843 | cellline 1.884
+
+GATE +cell: source 4.797 vs need 8.337 | skeleton 3.272 vs need 2.880 | guard 1.803 vs need 1.767 -> fail
+
+GATE +cell+strain: source 1.324 vs need 8.337 | skeleton 2.669 vs need 2.880 | guard 1.810 vs need 1.767 -> fail
+
+Offsets refitted on all data (for interpretation / submission):
+   cell BHK-21     x2.30  (n=3)
+   cell A549       x2.21  (n=11)
+   cell CV-1       x2.15  (n=3)
+   cell HeLa       x1.72  (n=28)
+   cell unknown    x1.56  (n=223)
+   cell BSC-1      x1.47  (n=99)
+   cell E6SM       x1.45  (n=43)
+   cell HFF        x1.35  (n=94)
+   cell BSC-40     x1.34  (n=35)
+   cell PRK        x1.27  (n=15)
+   cell Vero       x1.05  (n=421)
+   cell CEM        x0.96  (n=7)
+   cell LungFib    x0.95  (n=23)
+   cell MDCK       x0.94  (n=10)
+   cell HEL        x0.46  (n=330)
+   {'Copenhagen': np.float64(1.47), 'IHD': np.float64(1.3), 'Lister': np.float64(0.96), 'Tiantan': np.float64(1.64), 'WR': np.float64(2.8), 'unspecified': np.float64(0.82)}
+
+GATE NOT PASSED -> no submission written (as declared a priori).

@@ -1,0 +1,35 @@
+  building blocks for 1366 molecules (pool) ...
+block dims: {'ecfp': 2048, 'maccs': 167, 'desc': 217, 'ecfp_cnt': 2048, 'ap': 2048, 'tt': 2048, 'rdkfp': 2048, 'avalon': 1024, 'extra': 242} | unparsed pool rows: 0
+feature-set widths: {'F0_base': 2432, 'F1_morgan_cnt': 4480, 'F2_other_fps': 9600, 'F3_extra_desc': 2674, 'F4_everything': 11890}
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+  [skeleton-grouped] seed 42
+  [skeleton-grouped] seed 7
+  [skeleton-grouped] seed 2024
+
+=== raw-SI MSE on v2's 320 rows (ratio = const/model; >1 better) ===
+              cv          fset  width         mse  ratio  mse_no_outlier  ratio_no_outlier  mean_pred  sigma_pred
+  source-grouped       F0_base   2432 4208223.679  1.024      150285.831             1.711     43.159     143.532
+  source-grouped F1_morgan_cnt   4480 4218838.891  1.021      161752.019             1.590     38.352     109.436
+  source-grouped  F2_other_fps   9600 4239651.010  1.016      182125.903             1.412     33.609      79.816
+  source-grouped F3_extra_desc   2674 4196149.605  1.027      153319.320             1.677     36.124     146.709
+  source-grouped F4_everything  11890 4196856.510  1.026      144172.360             1.784     35.796     164.505
+skeleton-grouped       F0_base   2432 4206733.951  1.018      151678.354             1.590     47.219     150.846
+skeleton-grouped F1_morgan_cnt   4480 4191686.558  1.022      138741.344             1.738     53.542     178.013
+skeleton-grouped  F2_other_fps   9600 4206764.399  1.018      151812.500             1.589     46.483     148.667
+skeleton-grouped F3_extra_desc   2674 4164418.800  1.028      120517.824             2.001     50.936     275.590
+skeleton-grouped F4_everything  11890 4190051.322  1.022      139232.955             1.732     43.034     171.858
+
+=== HEADLINE (source-grouped, outlier-excluded) ===   [018's comparable figure: 1.711]
+  F0_base          ( 2432 feats)  source 1.711 | skeleton 1.590
+  F1_morgan_cnt    ( 4480 feats)  source 1.590 | skeleton 1.738  REJECTED by the divergence diagnostic (gains on skeleton, loses on source)
+  F2_other_fps     ( 9600 feats)  source 1.412 | skeleton 1.589
+  F3_extra_desc    ( 2674 feats)  source 1.677 | skeleton 2.001  REJECTED by the divergence diagnostic (gains on skeleton, loses on source)
+  F4_everything    (11890 feats)  source 1.784 | skeleton 1.732
+
+F0 reproduces 018? source 1.711 vs 1.711 expected
+
+GATE NOT PASSED -> no submission written (as declared a priori).
+Read-across to the embedding question: a null result here is evidence that a learned
+representation will not help either, since it is the same hypothesis at higher cost.

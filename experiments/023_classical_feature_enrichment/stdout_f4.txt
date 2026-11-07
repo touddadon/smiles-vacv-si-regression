@@ -1,0 +1,9 @@
+pool (1366, 11890) | test (597, 11890) | cap 36067 | unparsed test rows 0
+
+  F4  : mean   174.3 median    7.3 max  34764.9 sigma  1588.2  E[p^2]   2552645  rows>1000 12
+  018 : mean    79.9 median   10.2 max   2500.0 sigma   336.0  E[p^2]    119252  rows>1000 11   (LB 1,621,044)
+  correlation between the two submissions: 0.646
+
+  implied LB if its correlation matches 018's 0.597: 1869017
+
+wrote submission_023_f4.csv

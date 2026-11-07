@@ -1,0 +1,29 @@
+pool 1366 (320 v2 + 1046 ext)
+IC50 observed 824 | IC50 right-censored 542  -> censoring adds 66% more rows
+CC50 observed 951
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+  [skeleton-grouped] seed 42
+  [skeleton-grouped] seed 7
+  [skeleton-grouped] seed 2024
+
+=== raw-SI MSE on v2's 320 rows (ratio = const/model; >1 better) ===
+              cv      model         mse  ratio  mse_no_outlier  ratio_no_outlier  mean_pred  sigma_pred
+  source-grouped       base 4208223.679  1.024      150285.831             1.711     43.159     143.532
+  source-grouped  stack_obs 4213690.453  1.022      155028.561             1.659     41.692     125.132
+  source-grouped stack_cens 4208552.742  1.023      151756.249             1.695     42.341     131.810
+  source-grouped  comp_cens 4218281.402  1.021      160748.208             1.600     36.492     121.457
+skeleton-grouped       base 4206733.951  1.018      151678.354             1.590     47.219     150.846
+skeleton-grouped  stack_obs 4186025.931  1.023      131666.015             1.832     56.288     202.253
+skeleton-grouped stack_cens 4194468.592  1.021      140001.053             1.723     50.860     175.541
+skeleton-grouped  comp_cens 4205568.931  1.018      147991.432             1.630     38.473     136.145
+
+=== HEADLINE (outlier-excluded) ===   [018's comparable figure: 1.711]
+  base         source 1.711 | skeleton 1.590
+  stack_obs    source 1.659 | skeleton 1.832
+  stack_cens   source 1.695 | skeleton 1.723
+  comp_cens    source 1.600 | skeleton 1.630
+
+GATE stack_cens: source 1.695 vs need 1.797 | skeleton 1.723 vs floor 1.558 | beats stack_obs (1.659)? True -> FAIL
+GATE NOT PASSED -> no submission written (as declared a priori).

@@ -1,0 +1,42 @@
+pool 1366 rows (320 v2 + 1046 external); skeletons 1217, provenance groups 157
+y: mean 490.4 sigma 7027.8 | v2 only: mean 213.4 sigma 2062.7
+  [skeleton-grouped] seed 42
+  [skeleton-grouped] seed 7
+  [skeleton-grouped] seed 2024
+  [provenance-grouped] seed 42
+  [provenance-grouped] seed 7
+  [provenance-grouped] seed 2024
+
+=== k_hat per calibration set (across 30 folds) ===
+                  k_median    q25    q75  iqr_factor
+cal                                                 
+C1_v2_all            1.171  1.086  1.348       1.241
+C2_v2_no_outlier     1.049  0.990  1.181       1.193
+C3_pool_all          1.034  0.983  1.067       1.085
+C4_pool_winsor       0.354  0.108  0.863       8.027
+C5_pool_active       1.034  0.983  1.067       1.085
+
+realised optimal k on the held-out slices: median 2.343 (winsorised 0.961)
+
+=== PRIMARY: transferability, median |log(k_hat / k_opt)| (lower is better) ===
+                  log_err  log_err_winsor
+cal                                      
+C1_v2_all           0.877           0.770
+C2_v2_no_outlier    0.991           0.683
+C5_pool_active      0.999           0.666
+C3_pool_all         0.999           0.666
+C4_pool_winsor      2.347           1.615
+
+=== SECONDARY: held-out MSE ratio vs k=1, by view (higher is better) ===
+             cal  k_median   all  winsor    v2  v2_no_out  sigma_pred
+       C1_v2_all     1.171 1.001   0.998 1.000      0.998     328.814
+C2_v2_no_outlier     1.049 1.000   0.996 1.000      0.989     240.407
+     C3_pool_all     1.034 1.000   0.997 1.000      1.001     254.446
+  C4_pool_winsor     0.354 0.981   0.980 0.979      0.951      94.642
+  C5_pool_active     1.034 1.000   0.997 1.000      1.001     254.446
+
+k_hat refitted on ALL data (inner 5-fold OOF): {'C1_v2_all': 1.098, 'C2_v2_no_outlier': 1.059, 'C3_pool_all': 1.015, 'C4_pool_winsor': 0.139, 'C5_pool_active': 1.015}
+
+SELECTED by the a-priori rule: C1_v2_all  ->  k_hat = 1.098  (fold IQR factor 1.24)
+GATE: k_hat > 1.15 ? False | IQR factor < 2.0 ? True | sigma_pred 368.7 > 336 ? True
+GATE NOT PASSED -> no submission written (as declared a priori).

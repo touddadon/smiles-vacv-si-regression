@@ -78,6 +78,34 @@ used only in Finding 5's pre-submission arithmetic and in the prediction above, 
 - One evaluation set of 320 rows; the headline column excludes the row holding 94% of the full-set MSE.
 - LightGBM hyperparameters were fixed a priori and never tuned; a tuned version might differ.
 
+## Leaderboard result — submitted after all, as a deliberate probe
+`submission_017.csv` (uncapped Poisson) → **LB 1,733,628.32** (ratio 1.165). Worse than 018's capped version
+(1,621,044), so **018 remains our best**, but this was the most informative submission of the project.
+
+**Prediction check:** I stated 1.75–2.1e6 with a best guess of 1.85e6 — the actual landed just below the range.
+The conditional form was far better: "if correlation is unchanged from the capped version → 1,745,332" came in
+**0.7% off** the actual 1,733,628.
+
+**Why it matters — the two submissions are the same model at two different scales:**
+| | σ_pred | LB | implied correlation | optimal σ_pred | MSE at best rescale |
+|---|---|---|---|---|---|
+| 018 capped at 2500 | 336 | 1,621,044 | **+0.597** | 848 | 1,313,180 |
+| 017 uncapped | 1,496 | 1,733,628 | **+0.600** | 852 | 1,345,732 |
+
+1. **Correlation is identical (0.597 vs 0.600).** The 9 extrapolated rows, up to 33,996, neither helped nor hurt the
+   ranking. Capping changes the prediction *scale* and nothing else. So 018's cap was neither the reason it scored
+   well nor a cost — it was simply a different point on the same parabola.
+2. **Both submissions independently agree on the optimum**: `σ_pred ≈ 850`, giving **MSE ≈ 1.33e6** — inside the
+   honest top-10 band. Our two attempts sit at 336 (2.5× too timid) and 1,496 (1.8× too bold) on either side of it.
+3. **The parabola is forgiving**, which is the actionable part. Rescaling the capped predictions by `k`:
+   `k=1.5 → 1,459,250`; `k=2.0 → 1,357,082`; `k=2.6 → 1,313,186` (optimum); `k=3.0 → 1,331,623`. Anything in
+   `k ∈ [2,3]` lands within 4% of the optimum, and even a timid `k=1.5` beats our current best by 10%. **An honest
+   estimate only has to be approximately right.**
+4. **The honest cause of the timidity, quantified.** Target σ is 1421. v2's σ is **2063 including** the SI=36067 row
+   and **475 excluding** it. We adopted the outlier-excluded view as our headline metric — correctly, for *ranking*
+   models — and then let it govern *calibration* too, which trained every link and scale we fitted to a distribution
+   three times too narrow. Fitting the scale on v2 *including* the outlier, or on the 1366-row pool, uses no
+   leaderboard information at all. That is A3.
+
 ## Outputs
-`run.py`, `stdout.txt`, `cv_results.csv`, `submission_017.csv` (**uncapped Poisson — do not submit, Finding 4**).
-Leaderboard score: not submitted.
+`run.py`, `stdout.txt`, `cv_results.csv`, **`submission_017.csv` (uncapped — LB 1,733,628)**.
