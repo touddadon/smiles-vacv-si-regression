@@ -1,0 +1,7 @@
+train: rule reproduces SI VACV (rtol 0.5%) on 1.0000 of rows; max abs err 0.0005
+reconstructed test labels: n=597, no-IC50 127 (21.3%), SI=0: 2, max non-sentinel 8880, mean non-sentinel 220.1
+001: local MSE 9.25968e+06 | real LB 1.08032e+07 | diff -1.544e+06 | AUC vs rebuilt flag 0.962 | total SSE 5.528e+09  -> LB*597 = 6.450e+09
+003: local MSE 7.32382e+06 | real LB 1.57932e+07 | diff -8.469e+06 | AUC vs rebuilt flag 0.963 | total SSE 4.372e+09  -> LB*597 = 9.429e+09
+constant-mean prediction on rebuilt labels: 1.733e+07
+CC50_uM: train/test median 100.00/100.00, frac==100 0.19/0.19, NaN 0.006/0.003
+IC50_uM_VACV: train/test median 16.00/12.61, frac==100 0.09/0.11, NaN 0.253/0.213

@@ -1,0 +1,8 @@
+n=239 real-SI molecules; log10 SI: mean 0.93, std 1.03, range -1.0..4.6
+              cv model  spearman  R2_vs_mean
+          random   kNN     0.707       0.430
+          random    RF     0.697       0.447
+scaffold-grouped   kNN     0.673       0.436
+scaffold-grouped    RF     0.678       0.431
+  source-grouped   kNN     0.505       0.137
+  source-grouped    RF     0.559       0.276

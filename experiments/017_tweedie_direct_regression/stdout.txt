@@ -1,0 +1,48 @@
+v2 320 rows (zeros 83, max 36067) + external 1046 rows -> pool 1366
+features loaded from 016's cache
+  [random] seed 42
+  [random] seed 7
+  [random] seed 2024
+  [scaffold-grouped] seed 42
+  [scaffold-grouped] seed 7
+  [scaffold-grouped] seed 2024
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+
+=== raw-SI MSE on v2's 320 rows (ratio = const/model; >1 better) ===
+              cv             model          mse  ratio  mse_no_outlier  ratio_no_outlier  calib_ratio  mean_pred  max_pred
+          random             const  4283469.601  1.000      241263.967             1.000          NaN    213.400   254.363
+          random        lgb_l2_aug  7369355.705  0.581     3483088.945             0.069          NaN    702.113 25711.111
+          random   lgb_poisson_aug  4143123.436  1.034      100354.353             2.404          NaN     56.267  2484.668
+          random lgb_tweedie11_aug  4134146.956  1.036       97715.665             2.469          NaN     52.885  2698.743
+          random lgb_tweedie15_aug  4172350.033  1.027      131240.222             1.838        0.991     40.108  2485.002
+          random lgb_tweedie19_aug  4202200.673  1.019      153201.985             1.575          NaN     35.632  1458.521
+          random  lgb_tweedie15_v2  4247983.237  1.008      196929.479             1.225          NaN     25.195   853.261
+scaffold-grouped             const  4282238.273  1.000      241172.374             1.000          NaN    213.400   256.664
+scaffold-grouped        lgb_l2_aug 10178041.845  0.421     6209158.804             0.039          NaN    886.941 31321.846
+scaffold-grouped   lgb_poisson_aug  4206733.951  1.018      151678.354             1.590          NaN     47.219  1300.856
+scaffold-grouped lgb_tweedie11_aug  4234808.598  1.011      178977.632             1.348          NaN     34.443  1019.300
+scaffold-grouped lgb_tweedie15_aug  4238627.032  1.010      181897.432             1.326        1.010     34.232  1309.289
+scaffold-grouped lgb_tweedie19_aug  4239171.589  1.010      177364.826             1.360          NaN     26.252   955.027
+scaffold-grouped  lgb_tweedie15_v2  4285850.132  0.999      224794.687             1.073          NaN     12.827   201.492
+  source-grouped             const  4307372.182  1.000      257166.732             1.000          NaN    213.400   259.809
+  source-grouped        lgb_l2_aug  7098415.307  0.607     3147333.455             0.082          NaN    672.349 11735.478
+  source-grouped   lgb_poisson_aug  4208223.679  1.024      150285.831             1.711          NaN     43.159  1881.748
+  source-grouped lgb_tweedie11_aug  4213097.497  1.022      154844.396             1.661          NaN     32.039  1809.089
+  source-grouped lgb_tweedie15_aug  4242257.447  1.015      182712.962             1.407        1.008     24.769   713.314
+  source-grouped lgb_tweedie19_aug  4232347.287  1.018      169463.487             1.518          NaN     26.375  1360.780
+  source-grouped  lgb_tweedie15_v2  4290535.386  1.004      228844.197             1.124          NaN     15.270   197.729
+
+HEADLINE (source-grouped, SI=36067 excluded)   [016 reference: hurdle_aug 1.210x]
+  const                1.000x   mean pred 213
+  lgb_l2_aug           0.082x   mean pred 672
+  lgb_poisson_aug      1.711x   mean pred 43
+  lgb_tweedie11_aug    1.661x   mean pred 32
+  lgb_tweedie15_aug    1.407x   mean pred 25
+  lgb_tweedie19_aug    1.518x   mean pred 26
+  lgb_tweedie15_v2     1.124x   mean pred 15
+
+GATE: best = 'lgb_poisson_aug' at 1.711x | need >= 1.331x | primary calibration 1.01 (need <= 1.5)
+GATE PASSED -> refitting 'lgb_poisson_aug' on the full pool and writing submission_017.csv
+  test predictions: mean 161.2 median 10.2 min 0.9 max 33995.5 ; rows > 1000: 11

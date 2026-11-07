@@ -1,0 +1,56 @@
+featurized in 9s -> 1453 cols
+train=320  no-IC50 (sentinel)=81 (25.3%)  scaffolds=165
+mean SI of rows WITH IC50 = 285.7 (median 5.8, max 36067)
+MSE constant-mean baseline = 2.2080e+07
+MSE oracle classifier + const C = 4.2393e+06 (5.2x)  <- ceiling for a classifier-only model
+MSE share of the sentinel rows under const-mean baseline: 60.3%
+
+  lgbm | meta only (culture+strain)                       AUC=0.626 MSEx=1.06 (1s)
+  lgbm+platt | meta only (culture+strain)                 AUC=0.635 MSEx=1.05 (3s)
+  rf | meta only (culture+strain)                         AUC=0.809 MSEx=1.33 (4s)
+  rf+platt | meta only (culture+strain)                   AUC=0.778 MSEx=1.25 (12s)
+  lgbm | structure only                                   AUC=0.782 MSEx=1.23 (4s)
+  lgbm+platt | structure only                             AUC=0.776 MSEx=1.24 (10s)
+  rf | structure only                                     AUC=0.823 MSEx=1.30 (4s)
+  rf+platt | structure only                               AUC=0.798 MSEx=1.27 (12s)
+  lgbm | structure + meta                                 AUC=0.803 MSEx=1.25 (5s)
+  lgbm+platt | structure + meta                           AUC=0.782 MSEx=1.25 (11s)
+  rf | structure + meta                                   AUC=0.828 MSEx=1.31 (4s)
+  rf+platt | structure + meta                             AUC=0.804 MSEx=1.28 (12s)
+  lgbm | structure + meta + title                         AUC=0.810 MSEx=1.27 (4s)
+  lgbm+platt | structure + meta + title                   AUC=0.798 MSEx=1.27 (11s)
+  rf | structure + meta + title                           AUC=0.827 MSEx=1.31 (4s)
+  rf+platt | structure + meta + title                     AUC=0.803 MSEx=1.29 (13s)
+
+with source model + blend:
+                                                 model    AUC  PR_AUC  logloss  Brier          MSE  speedup_vs_const
+BLEND 0.5*sourceLR + 0.5*RF(structure+meta)  <- final 0.8798  0.7765   0.4060 0.1274 1.588262e+07            1.3902
+             LogReg | source one-hot (strain|culture) 0.8686  0.7256   0.4145 0.1315 1.596790e+07            1.3828
+                      rf | meta only (culture+strain) 0.8095  0.6005   0.4140 0.1389 1.662463e+07            1.3281
+                        rf | structure + meta + title 0.8265  0.6870   0.4216 0.1342 1.683742e+07            1.3113
+                                rf | structure + meta 0.8277  0.6847   0.4221 0.1347 1.688643e+07            1.3075
+                                  rf | structure only 0.8231  0.6815   0.4256 0.1356 1.701259e+07            1.2978
+
+C sweep (final blend): {50: np.float64(0.719), 100: np.float64(0.719), 286: np.float64(0.719), 600: np.float64(0.725), 1000: np.float64(0.739)} (MSE / const-mean MSE; lower is better)
+wrote submission_baseline.csv  (exact-SMILES lookups: 9); test mean p=0.237 (train prior 0.253); test rows with p>0.5: 71
+
+nearest-neighbour Tanimoto to train: test median=0.71 (<0.4: 11%) | train-to-train median=0.68
+no-IC50 rate by culture (train, n>=8):
+            mean  size
+cult                  
+BSC1        0.00    10
+BSC40       0.00    17
+HFF         0.00    25
+PRK         0.00    15
+HEL         0.23    22
+Vero        0.28   162
+HeLa        0.39    28
+lung_fibro  0.85    13
+MT4         1.00     8
+no-IC50 rate by title style:
+        mean  size
+ts                
+chembl  0.00     2
+code    0.36   143
+name    0.11    55
+sid     0.20   120

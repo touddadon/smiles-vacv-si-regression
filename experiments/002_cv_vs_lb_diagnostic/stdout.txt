@@ -1,0 +1,24 @@
+[1] test rows whose Murcko scaffold also occurs in train: 66.8%
+    train rows whose scaffold occurs in another train row : 65.6%
+    NN Tanimoto to train: test median 0.71 | grouped-CV validation rows median 0.52  (share >=0.7: test 53% vs grouped-CV 15%)
+
+[2] OOF of source-LR / RF / blend under different CV schemes
+    scheme                    model       AUC         MSE  MSE w/o outlier
+    scaffold-grouped (001)    srcLR     0.869   1.597e+07        1.299e+07
+    scaffold-grouped (001)    RF        0.828   1.688e+07        1.341e+07
+    scaffold-grouped (001)    blend     0.880   1.588e+07        1.266e+07
+    random stratified         srcLR     0.923   1.374e+07        1.053e+07
+    random stratified         RF        0.924   1.357e+07        9.773e+06
+    random stratified         blend     0.953   1.302e+07        9.523e+06
+    constant-mean baseline: 2.208e+07  (without outlier row: 1.867e+07)
+    oracle classifier + const C: 4.239e+06  (without outlier: 2.392e+05)  <- outlier row alone = 4.001e+06
+
+[3] MSE implied by a classifier giving p=a to no-IC50 rows and p=b to the rest (prior 25%, outlier-free):
+    MSE ~= pi*(1-a)^2*1e8 + (1-pi)*b^2*1e8
+    a=0.50 b=0.17 ->  8.487e+06
+    a=0.70 b=0.10 ->  3.025e+06
+    a=0.80 b=0.08 ->  1.490e+06
+    a=0.90 b=0.05 ->  4.398e+05
+    a=0.95 b=0.03 ->  1.305e+05
+    a=0.98 b=0.01 ->  1.759e+04
+    LB 1.08e7 (us) ~ a=0.5,b=0.17 ;  LB 8.1e5 (rank 2) ~ a=0.9,b=0.05 i.e. AUC well above 0.95

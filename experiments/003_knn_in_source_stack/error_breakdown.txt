@@ -1,0 +1,14 @@
+total OOF SSE share: outlier row 40.4% | false negatives (s=1,p<0.5) 31.4% | hedged s=1,0.5<=p<0.9 4.1% | false positives (s=0,p>=.5) 15.3% | rest 8.4%
+
+sources by share of error:
+                                                                         n  rate  mean_p  sse_share
+vaccinia virus (strain copenhagen). culture vero, cowpox virus (strain  30  0.43    0.40       0.47
+vaccinia virus (strain copenhagen). culture vero | vero                 38  0.29    0.25       0.31
+vaccinia virus (strain copenhagen). culture vero, | vero                 8  0.88    0.79       0.04
+vaccinia virus (strain copenhagen). culture vero, cowpox virus (strain  11  0.09    0.10       0.04
+vaccinia virus (strain copenhagen), vero cell culture | vero             4  0.50    0.20       0.03
+vaccinia virus, lung fibroblast cells | lung fibroblast cells           13  0.85    0.92       0.03
+vaccinia virus | vero                                                    8  0.88    0.87       0.02
+vaccinia virus strain ihd-j | bsc-40                                    10  0.00    0.01       0.02
+
+rows in mixed sources (10-90% no-IC50): 114 of 320, carrying 92.3% of the error

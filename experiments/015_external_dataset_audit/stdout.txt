@@ -1,0 +1,70 @@
+====================================================================================================
+1. SIZE / STRUCTURE VALIDITY
+  train_ready  rows  1404 | SMILES parse ok  1404 | unique inchikey  1224
+  full         rows  7207 | SMILES parse ok  7207 | unique inchikey  2619
+====================================================================================================
+2. LEAKAGE CHECK vs TEST MOLECULES (the claim: zero overlap)
+  test molecules 597 | valid inchikeys 570
+  train_ready  exact-InChIKey overlap with test:    0 | skeleton (stereo-insensitive) overlap:   74
+  full         exact-InChIKey overlap with test:    0 | skeleton (stereo-insensitive) overlap:   87
+====================================================================================================
+3. OVERLAP WITH THE ORGANIZERS' TRAIN (how much is genuinely new?)
+  organizers' train unique molecules 312 | train_ready unique 1224
+  shared 268 | NEW molecules in train_ready 956
+  rows in train_ready whose source == organizers_train: 288
+====================================================================================================
+4. LABEL CONVENTION
+  organizers' train: missing IC50 -> SI values [np.float64(10000.0)]
+  organizers' train: missing CC50 -> SI values [np.float64(0.0)]
+  train_ready 'inactive' rows: 556 | ic50_um all == 10000: True | si all == 0: True
+  where do the 'inactive' rows come from?
+source
+ChEMBL              447
+organizers_train     75
+PubChem              34
+  ... of these, how many have a REAL measured cc50? 122
+  ic50_censored among inactive: 556 / 556
+  si == cc50/ic50 within 1% on the 848 rows with si>0: 848/848
+====================================================================================================
+5. TARGET DISTRIBUTION - do we finally get high-SI compounds?
+  rows si>0 848 | si==0 556
+    si quantile 0.50:          2.7
+    si quantile 0.75:         33.1
+    si quantile 0.90:        151.8
+    si quantile 0.95:        860.4
+    si quantile 0.99:       5814.2
+    si quantile 1.00:     157026.0
+    unique NEW molecules with si >   100:   67   (organizers' train has 39)
+    unique NEW molecules with si >   500:   34   (organizers' train has 14)
+    unique NEW molecules with si >  1000:   27   (organizers' train has 7)
+    unique NEW molecules with si >  2000:   21   (organizers' train has 5)
+    unique NEW molecules with si >  5000:    7   (organizers' train has 1)
+  potent compounds: ic50 < 1 uM -> 124 rows; ic50 < 0.1 uM -> 59 rows
+====================================================================================================
+6. METADATA COVERAGE / CENSORING / UNITS
+  cell_line          present in train_ready:  1176/1404  (84%)
+  strain             present in train_ready:   463/1404  (33%)
+  doi                present in train_ready:  1082/1404  (77%)
+  assay_description  present in train_ready:   238/1404  (17%)
+  pairing:
+pairing
+strict               753
+inactive             556
+relaxed_cell_line     95
+  cell_line top:
+cell_line
+Vero      424
+HEL       366
+HFF        96
+BSC-1      92
+E6SM       44
+BSC-40     29
+HeLa       28
+PRK        15
+  censored flags: ic50 557 | cc50 39
+  concentration sanity (uM): ic50 min 0.0011 max 1e+04 | cc50 min 0.002 max 4.8e+03
+  duplicate (inchikey, doi, cell_line) rows: 23
+  molecules measured more than once (si>0): 67 | median log10 spread 0.17 | >1 decade apart: 11
+====================================================================================================
+7. AGREEMENT WITH THE ORGANIZERS ON SHARED MOLECULES (si>0 both sides)
+  278 row pairs | median log10(ours/organizers) +0.00 | within 3x: 91% | >30x apart: 12

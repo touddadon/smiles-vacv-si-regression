@@ -1,0 +1,21 @@
+=== distribution of INDIVIDUAL OOF predictions (what CV actually validated) ===
+  random            n=960  p99    965.5  p99.9   2381.2  max    5000.0  | above 2500: 1  above 5000: 0
+  scaffold-grouped  n=960  p99    939.5  p99.9   2117.5  max    2160.4  | above 2500: 0  above 5000: 0
+  source-grouped    n=960  p99    615.1  p99.9   1861.2  max    2022.1  | above 2500: 0  above 5000: 0
+
+=== does the cap cost anything on validated data? (ratio = const/model) ===
+              cv    cap         mse  ratio  mse_no_outlier  ratio_no_outlier  n_clipped  max_pred
+          random 2500.0 4158394.261  1.030      115673.049             2.086          1  2151.291
+          random 5000.0 4143123.436  1.034      100354.353             2.404          0  2484.668
+          random    inf 4143123.436  1.034      100354.353             2.404          0  2484.668
+scaffold-grouped 2500.0 4206733.951  1.018      151678.354             1.590          0  1300.856
+scaffold-grouped 5000.0 4206733.951  1.018      151678.354             1.590          0  1300.856
+scaffold-grouped    inf 4206733.951  1.018      151678.354             1.590          0  1300.856
+  source-grouped 2500.0 4208223.679  1.024      150285.831             1.711          0  1881.748
+  source-grouped 5000.0 4208223.679  1.024      150285.831             1.711          0  1881.748
+  source-grouped    inf 4208223.679  1.024      150285.831             1.711          0  1881.748
+
+HEADLINE (source-grouped, outlier excluded):
+  cap 2500.0   1.711 x   (clipped 0 of 960 OOF predictions)
+  cap 5000.0   1.711 x   (clipped 0 of 960 OOF predictions)
+  cap inf      1.711 x   (clipped 0 of 960 OOF predictions)

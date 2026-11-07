@@ -1,0 +1,9 @@
+              cv     model   AUC          MSE  MSE_no_outlier  own_expected  realised_over_expected
+          random 001 blend 0.953 13018672.300     9522749.524  14220148.073                   0.670
+          random 003 stack 0.965  9435802.430     5642022.288   5376889.133                   1.049
+scaffold-grouped 001 blend 0.880 15882616.600    12661830.238  14733409.609                   0.859
+scaffold-grouped 003 stack 0.868 13819797.833    10189691.662   5740032.361                   1.775
+  source-grouped 001 blend 0.651 22237089.766    18798873.936  14158326.125                   1.328
+  source-grouped 003 stack 0.565 26694220.711    22856084.349   2587637.377                   8.833
+
+LB reference: 001 = 1.080e7 (LB/own-expected 0.81)   003 = 1.579e7 (LB/own-expected 3.90)

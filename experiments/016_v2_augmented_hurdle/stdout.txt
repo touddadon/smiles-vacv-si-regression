@@ -1,0 +1,48 @@
+v2 rows 320 (zeros 83, actives 237, max SI 36067)
+external rows kept 1046 (actives 586, inactive-convention zeros 460, max SI 157026)
+pool 1366; tecovirimat-core aroyl6 rows: v2 16 + ext 16
+building features for 1366 molecules ...
+  [random] seed 42
+  [random] seed 7
+  [random] seed 2024
+  [scaffold-grouped] seed 42
+  [scaffold-grouped] seed 7
+  [scaffold-grouped] seed 2024
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+
+=== raw-SI MSE on v2's 320 rows (ratio = const/model; >1 better) ===
+              cv       model         mse  ratio  mse_no_outlier  ratio_no_outlier  calib_ratio  mean_pred  max_pred
+          random       const 4283469.601  1.000      241263.967             1.000          NaN    213.400   254.363
+          random  qsar010_v2 4203623.563  1.019      155421.113             1.552          NaN    256.356  2717.757
+          random qsar010_aug 4483805.580  0.955      559885.272             0.431          NaN    713.666  9690.360
+          random   hurdle_v2 4243790.688  1.009      224504.978             1.075        1.011    219.781  1783.898
+          random  hurdle_aug 4209553.869  1.018      172937.456             1.395        1.017    222.655  4030.038
+          random   blend_aug 4217356.497  1.016      236878.471             1.019          NaN    468.160  6223.710
+scaffold-grouped       const 4282238.273  1.000      241172.374             1.000          NaN    213.400   256.664
+scaffold-grouped  qsar010_v2 4249327.569  1.008      199179.088             1.211          NaN    246.204  2459.325
+scaffold-grouped qsar010_aug 4879044.406  0.878      956629.488             0.252          NaN    785.735 11019.253
+scaffold-grouped   hurdle_v2 4244750.138  1.009      212217.323             1.136        1.012    194.809  1220.614
+scaffold-grouped  hurdle_aug 4181100.070  1.024      135767.267             1.776        1.006    206.131  2533.078
+scaffold-grouped   blend_aug 4262155.550  1.005      277669.694             0.869          NaN    495.933  6776.166
+  source-grouped       const 4307372.182  1.000      257166.732             1.000          NaN    213.400   259.809
+  source-grouped  qsar010_v2 4317628.368  0.998      265923.330             0.967          NaN    239.853   297.454
+  source-grouped qsar010_aug 4412095.578  0.976      485371.384             0.530          NaN    707.060  8415.149
+  source-grouped   hurdle_v2 4305174.038  1.001      256193.548             1.004        1.025    203.587   880.709
+  source-grouped  hurdle_aug 4262928.381  1.010      212474.821             1.210        1.025    186.880   760.386
+  source-grouped   blend_aug 4192973.883  1.027      204169.191             1.260          NaN    446.970  4489.160
+
+HEADLINE (source-grouped, SI=36067 excluded):
+  const          1.000x
+  qsar010_v2     0.967x
+  qsar010_aug    0.530x
+  hurdle_v2      1.004x
+  hurdle_aug     1.210x
+  blend_aug      1.260x
+
+GATE: best augmented = 'blend_aug' at 1.260x | need >= 1.1 and >= 1.1x of qsar010_v2 (0.967x -> 1.064x) | calibration 1.02 (need <= 1.5)
+GATE PASSED -> fitting 'blend_aug' on the full pool and writing submission_016.csv
+  test molecules unparsed by RDKit: 0 -> they receive the constant
+  link a=144.3 b=1.716 cap=36067
+  test predictions: mean 464.4 median 393.5 min 82.3 max 6833.1 ; rows > 1000: 11

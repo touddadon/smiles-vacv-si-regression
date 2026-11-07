@@ -1,0 +1,16 @@
+kinds train(real SI) / train(10000 placeholder) / test: {'not_series': np.int64(228), 'aroyl': np.int64(7), 'non_aroyl': np.int64(4)} / {'not_series': np.int64(79), 'non_aroyl': np.int64(2)} / {'not_series': np.int64(584), 'aroyl': np.int64(7), 'non_aroyl': np.int64(6)}
+
+real-SI aroyl members:
+          Title       SI  pi_sum  sigma_sum  n_ortho  ring_N
+8e-as-555-15-16 36066.67   -0.28       0.78        0       0
+7b-ya-669-nav-1  2324.92    0.71       0.23        0       0
+      7c-as-521   223.00    0.86       0.23        0       0
+      7f-as-516    62.50    0.88       0.54        0       0
+      7j-as-526    15.37    0.00       0.00        0       1
+      7i-as-524    14.98    0.00       0.00        0       1
+      7g-as-518     7.25   -0.02      -0.27        0       0
+
+LOO on 7 real-SI aroyl bornyl amides, raw-SI MSE: constant 1.852e+08 | shrunk class mean 1.993e+08 (1.08x) | ridge QSAR 1.928e+08 (1.04x)
+LOO predictions vs truth (QSAR / class-mean): [(89, 362, 36067), (2451, 4870, 7), (123, 4580, 2325), (66, 4869, 15), (420, 4843, 223), (65, 4869, 15), (6741, 4863, 62)]
+pre-declared decision rule (>=20% gain) -> none
+rows changed vs 010: 0 ; mean prediction 265.8

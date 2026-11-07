@@ -1,0 +1,18 @@
+
+== random stratified   [001 blend: AUC 0.953  MSE 1.302e7  no-outlier 9.52e6  (1.70x)]
+      model    AUC  Brier          MSE  MSE_no_outlier  x_vs_const
+         LR 0.9628 0.0570 9634756.5204    5851191.0525      2.2917
+         RF 0.9652 0.0552 9445384.3637    5642031.2222      2.3376
+AVG (final) 0.9648 0.0550 9435802.4297    5642022.2884      2.3400
+
+== scaffold-grouped   [001 blend: AUC 0.880  MSE 1.588e7  no-outlier 1.27e7  (1.39x)]
+      model    AUC  Brier          MSE  MSE_no_outlier  x_vs_const
+         LR 0.8879 0.1054 1.416392e+07    1.046778e+07      1.5589
+         RF 0.8543 0.1021 1.367934e+07    1.011530e+07      1.6141
+AVG (final) 0.8675 0.1027 1.381980e+07    1.018969e+07      1.5977
+
+confidence (random CV, final): mean p | no-IC50 rows = 0.763 ; mean p | IC50 rows = 0.070
+share of rows with p<0.1 or p>0.9: 74.7%   (accuracy there: 98.3%)
+
+wrote submission_003.csv; test mean p=0.198; rows p>0.9: 80, p<0.1: 423 of 597; lookups 9
+corr with 001 test probabilities: 0.912

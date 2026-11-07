@@ -1,0 +1,48 @@
+measure,smiles,ours_um,train_um,log10_ratio,cell_line,doi,source,source_id
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.0012,100.0,-4.92,Effective concentration required to inhibit Herpes simplex virus-2 (HSV-2) induced cytopathicity by 50% in E6SM cell lines,10.1021/jm0108350,PubChem,AID63916
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.0012,100.0,-4.92,Effective concentration required to inhibit Herpes simplex virus-1 (HSV-1) induced cytopathicity by 50% in E6SM cell lines,10.1021/jm0108350,PubChem,AID63914
+IC50,NC(=O)c1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)n1,0.005,250.0,-4.7,Effective concentration required to inhibit Herpes simplex virus-1(HSV-1) / thymine kinase deficient (TK-)B2006 / VMW1837 induced cytopathicity by 50% in E6SM cell lines,10.1021/jm0108350,PubChem,AID63915
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.017,100.0,-3.77,Antiviral activity against Herpes simplex virus 1 strain KOS assessed as reduction of virus induced cytopathicity by cell based assay,10.1016/j.bmc.2011.06.045,PubChem,AID609574
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.023,100.0,-3.64,Antiviral activity against Herpes simplex virus 2 strain G assessed as reduction of virus induced cytopathicity by cell based assay,10.1016/j.bmc.2011.06.045,PubChem,AID609575
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.04,100.0,-3.4,HFF,10.1016/j.ejmech.2011.02.014,ChEMBL|PubChem,AID595577|AID595579|CHEMBL1776100
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.07,100.0,-3.15,HEL,10.1016/j.ejmech.2010.12.017,ChEMBL|PubChem,AID569231|AID569232|AID569233|AID569238|AID569239|CHEMBL1671452|CHEMBL1671453
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,0.12,100.0,-2.92,Antiviral activity against thymidine kinase-deficient acyclovir-resistant Herpes simplex virus 1 strain KOS assessed as reduction of virus induced cytopathicity by cell based assay,10.1016/j.bmc.2011.06.045,PubChem,AID609576
+IC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1/C=C/Br,0.0087,4.0,-2.66,HEL,10.1016/j.ejmech.2012.04.001,ChEMBL|PubChem,AID665383|AID665384|AID665385|AID665389|CHEMBL2039295
+IC50,Nc1nc(N)c(Cl)c(OCCOCP(=O)(O)O)n1,2.8,1200.0,-2.63,Antiviral activity against murine sarcoma virus,10.1021/jm030932o,PubChem,AID142453
+IC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,2.8,1129.615,-2.61,HFF,10.1128/aac.01257-08,ChEMBL|PubChem,AID542149|AID542150|AID542154|AID542166|AID543558|AID543559|AID543560|CHEMBL1633579|CHEMBL1633591|CHEMBL1637000|CHEMBL1637001|CHEMBL1637002
+IC50,Nc1nc(N)c(Cl)c(OCCOCP(=O)(O)O)n1,3.1,1200.0,-2.59,Antiviral activity against HIV-1 (IIIB) in CEM (human leukemia) cells.,10.1021/jm030932o,PubChem,AID82134
+IC50,Nc1nc(N)c(Cl)c(OCCOCP(=O)(O)O)n1,4.4,1200.0,-2.44,Antiviral activity against HIV-2 (ROD) in CEM (human leukemia) cells.,10.1021/jm030932o,PubChem,AID83255
+IC50,CC(C)(C)C(=O)OCOP(=O)(COCCn1cnc2c(N)ncnc21)OCOC(=O)C(C)(C)C,33.0,0.15,2.34,Antiviral activity against HBV harboring RNA polymerase N236T mutant gene infected in human HuH7 cells assessed as decrease in viral transient transfection after 24 hrs,10.1128/aac.00114-09,PubChem,AID560908
+IC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,5.6,1129.615,-2.3,HFF,10.1128/aac.01447-06,ChEMBL|PubChem,AID324730|AID324731|AID324732|AID324733|CHEMBL938320
+IC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,6.0,1129.615,-2.27,HFF,10.1021/jm060404n,ChEMBL|PubChem,AID268224|AID268225|AID268226|AID268227|AID268228|CHEMBL866927|CHEMBL868103
+IC50,Nc1ccn(C[C@@H](CO)OCP(=O)(O)O)c(=O)n1,0.04,7.0,-2.24,Antiviral activity against MCMV Smith replication,10.1021/jm050473m,PubChem,AID261840
+IC50,NC(=O)c1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)n1,1.5,250.0,-2.22,HeLa,10.1021/jm0108350,PubChem,AID86683
+IC50,Nc1nc(N)c(Br)c(OCCOCP(=O)(O)O)n1,7.0,700.0,-2.0,Antiviral activity against murine sarcoma virus,10.1021/jm030932o,PubChem,AID142453
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,1.0,100.0,-2.0,Concentration at which 50% of the herpes simplex virus type 2 HSV-1 (F) induced cytopathic effect are inhibited is determined,10.1021/jm00117a021,PubChem,AID84940
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,1.0,100.0,-2.0,Concentration at which 50% of the herpes simplex virus type 1 HSV-1 (F) induced cytopathic effect are inhibited is determined,10.1021/jm00117a021,PubChem,AID86030
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,1.0,100.0,-2.0,HEL,10.1021/jm049806q,PubChem,AID246311|AID246312
+IC50,Nc1nc(N)c(Br)c(OCCOCP(=O)(O)O)n1,7.3,700.0,-1.98,Antiviral activity against HIV-1 (IIIB) in CEM (human leukemia) cells.,10.1021/jm030932o,PubChem,AID82134
+IC50,Nc1nc2c(ncn2COC(CO)CO)c(=O)[nH]1,1.15,100.0,-1.94,Antiviral activity against Feline herpesvirus infected in CRFK cells by viral CPE assay,10.1016/j.ejmech.2012.07.027,PubChem,AID675219
+IC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1/C=C/Br,336.197,4.0,1.92,HEL,10.1016/j.ejmech.2010.09.065,ChEMBL,CHEMBL1639580
+IC50,Nc1nc(N)c(Br)c(OCCOCP(=O)(O)O)n1,9.5,700.0,-1.87,Antiviral activity against HIV-2 (ROD) in CEM (human leukemia) cells.,10.1021/jm030932o,PubChem,AID83255
+CC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,7400.0,100.0,1.87,In vitro cell cytotoxicity against 143B-LTK cell lines expressed in HSV-1 TK,10.1021/jm020299r,PubChem,AID2909
+CC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,7200.0,100.0,1.86,143B,10.1021/jm020299r,ChEMBL,CHEMBL615121|CHEMBL615126
+IC50,Nc1ccn(C[C@@H](CO)OCP(=O)(O)O)c(=O)n1,0.1,7.0,-1.85,Antiviral activity against thymidine kinase-deficient Varicella-zoster virus 07/1 assessed as reduction of virus induced cytopathicity by cell based assay,10.1016/j.bmc.2011.06.045,PubChem,AID609572
+CC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,7000.0,100.0,1.85,In vitro cell cytotoxicity against 143-B cell lines (Human osteosarcoma cell line),10.1021/jm020299r,PubChem,AID2904
+IC50,N#Cc1ccc(-c2nc3ncc(Br)cc3[nH]2)cc1,100.0,2.0,1.7,Antiviral activity against Simian virus 12 3651 (ATCC VR- 214) infected in BHK21 cells assessed as protection from virus-induced cytopathogenicity after 3 to 4 days by MTT method,10.1016/j.ejmech.2014.07.011,PubChem,AID1183084
+IC50,N#Cc1ccc(-c2nc3ncc(Br)cc3[nH]2)cc1,100.0,2.0,1.7,Antiviral activity against Yellow fever virus 17D Stamaril Pasteur J07B01 infected in BHK21 cells assessed as protection from virus-induced cytopathogenicity after 3 to 4 days by MTT method,10.1016/j.ejmech.2014.07.011,PubChem,AID1183083
+IC50,N#Cc1ccc(-c2nc3ncc(Br)cc3[nH]2)cc1,100.0,2.0,1.7,Antiviral activity against Bovine viral diarrhea virus 1-NADL ATCC VR-534 infected in MDBK cells assessed as protection from virus-induced cytopathogenicity after 3 to 4 days by MTT method,10.1016/j.ejmech.2014.07.011,PubChem,AID1183078
+CC50,NC(=O)c1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)n1,5.0,250.0,-1.7,MDBK,10.1016/j.ejmech.2016.03.080,ChEMBL,CHEMBL3813543
+IC50,Nc1ccn(C[C@@H](CO)OCP(=O)(O)O)c(=O)n1,317.0,7.0,1.66,Cytotoxicity against Cowpox virus,10.1021/jm0509750,PubChem,AID259718
+IC50,Nc1ccn(C[C@@H](CO)OCP(=O)(O)O)c(=O)n1,317.0,7.0,1.66,Cytotoxicity against Vaccinia virus,10.1021/jm0509750,PubChem,AID259717
+IC50,Nc1ccn(C[C@@H](CO)OCP(=O)(O)O)c(=O)n1,317.0,7.0,1.66,Cytotoxicity against Vaccinia virus Cytotoxicity against Vaccinia virus,10.1021/jm0509750,ChEMBL,CHEMBL862055
+CC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,7400.0,172.266,1.63,In vitro cell cytotoxicity against 143B-LTK cell lines expressed in HSV-1 TK,10.1021/jm020299r,PubChem,AID2909
+CC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,7200.0,172.266,1.62,143B,10.1021/jm020299r,ChEMBL,CHEMBL615121|CHEMBL615126
+CC50,O=c1[nH]c(=O)n([C@H]2C[C@H](O)[C@@H](CO)O2)cc1I,7000.0,172.266,1.61,In vitro cell cytotoxicity against 143-B cell lines (Human osteosarcoma cell line),10.1021/jm020299r,PubChem,AID2904
+IC50,N#Cc1ccc(-c2nc3cc(Br)cnc3[nH]2)cc1,73.0,2.0,1.56,Vero,10.1016/j.ejmech.2014.07.011,ChEMBL|PubChem,AID1183085|AID1183086|AID1183087|AID1183088|AID1183089|AID1183090|AID1183091|CHEMBL3364347|CHEMBL3364352
+CC50,Nc1ccn(C[C@@H](CO)OCP(=O)(O)O)c(=O)n1,7.0,250.0,-1.55,Cytotoxicity against human PHK after 4 days by Z1 Coulter counting analysis Cytotoxicity against human PHK after 4 days by Z1 Coulter counting analysis,10.1128/aac.00838-07,ChEMBL,CHEMBL995361
+IC50,CCOC(=O)Cc1c(N)nc(N)nc1OCCOCP(=O)(O)O,35.0,1200.0,-1.54,Antiviral activity against murine sarcoma virus,10.1021/jm030932o,PubChem,AID142453
+IC50,CC(C)(C)C(=O)OCOP(=O)(COCCn1cnc2c(N)ncnc21)OCOC(=O)C(C)(C)C,5.2,0.15,1.54,Antiviral activity against HBV harboring RNA polymerase M204I mutant gene infected in human HuH7 cells assessed as decrease in viral transient transfection after 24 hrs,10.1128/aac.00114-09,PubChem,AID560906
+IC50,CC(C)(C)C(=O)OCOP(=O)(COCCn1cnc2c(N)ncnc21)OCOC(=O)C(C)(C)C,5.05,0.15,1.53,Antiviral activity against HBV harboring RNA polymerase L180M/M204V mutant gene infected in human HuH7 cells assessed as decrease in viral transient transfection after 24 hrs,10.1128/aac.00114-09,PubChem,AID560907
+IC50,CC(C)(C)C(=O)OCOP(=O)(COCCn1cnc2c(N)ncnc21)OCOC(=O)C(C)(C)C,4.95,0.15,1.52,Antiviral activity against HBV harboring RNA polymerase L180M mutant gene infected in human HuH7 cells assessed as decrease in viral transient transfection after 24 hrs,10.1128/aac.00114-09,PubChem,AID560904
+CC50,Cc1nc(NCCCCNc2ccnc3cc(Cl)ccc23)nc(-c2ccccc2)c1C(=O)OC(C)C,0.6,20.0,-1.52,MDCK,10.1016/j.ejmech.2013.05.046,ChEMBL,CHEMBL2423061

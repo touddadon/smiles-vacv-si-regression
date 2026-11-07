@@ -1,0 +1,46 @@
+test mean p: 001 0.237 | 003 0.198   rows p>0.9: 001 0 | 003 80   p<0.1: 001 174 | 003 423
+rows where |p3-p1|>0.3: 57  (003 higher: 48, lower: 9)
+
+test sources, by number of rows where 003 is >0.9 confident (the expensive ones if wrong):
+                                                                 n  train_n  train_rate  p001  p003  n_conf_hi_003  n_conf_hi_001
+src                                                                                                                              
+vaccinia virus, hela cells | hela cells                         21     11.0        1.00  0.74  0.98             21              0
+vaccinia virus | mt-4                                           13      8.0        1.00  0.74  0.99             13              0
+vaccinia virus, lung fibroblast cells | lung fibroblast cells   13     13.0        0.85  0.76  0.98             13              0
+vaccinia virus, cells hel | cells hel                           28     13.0        0.38  0.36  0.43             12              0
+vaccinia virus (strain copenhagen). culture vero, cowpox virus  46     30.0        0.43  0.33  0.28              7              0
+vaccinia virus (strain copenhagen). culture vero, | vero        11      8.0        0.88  0.50  0.73              6              0
+vaccinia virus (strain copenhagen). culture vero, cowpox virus   8      5.0        1.00  0.46  0.82              4              0
+vaccinia virus | vero                                           10      8.0        0.88  0.47  0.51              3              0
+vaccinia virus (strain copenhagen), vero cell culture | vero    12      4.0        0.50  0.34  0.30              1              0
+vaccinia virus (copenhagen strain), cowpox virus (grishak stra  16      7.0        0.00  0.14  0.01              0              0
+
+sources absent/rare in train (train_n<5) and their test rows: 128
+003 confident (>0.9) rows: 80; of which source has train_n<8: 5; train_rate<0.9: 42
+
+rows with 0.3<p3<0.7 (hedged): 33 | 001: 118
+
+largest disagreements (003 >> 001):
+    Title   p1   p3  train_n  train_rate                                                     src
+       2d 0.41 0.96      5.0        1.00 vaccinia virus (strain copenhagen). culture vero, cowpo
+       9j 0.46 0.95     30.0        0.43 vaccinia virus (strain copenhagen). culture vero, cowpo
+      10j 0.46 0.95     30.0        0.43 vaccinia virus (strain copenhagen). culture vero, cowpo
+      11e 0.48 0.95     30.0        0.43 vaccinia virus (strain copenhagen). culture vero, cowpo
+9m-qs-782 0.50 0.98     30.0        0.43 vaccinia virus (strain copenhagen). culture vero, cowpo
+  PANI-52 0.50 0.97      8.0        0.88 vaccinia virus (strain copenhagen). culture vero, | ver
+  PANI-47 0.43 0.90      8.0        0.88 vaccinia virus (strain copenhagen). culture vero, | ver
+      10l 0.51 0.98     30.0        0.43 vaccinia virus (strain copenhagen). culture vero, cowpo
+
+largest disagreements (003 << 001):
+    Title   p1   p3  train_n  train_rate                                                     src
+        4 0.49 0.14     38.0        0.29 vaccinia virus (strain copenhagen). culture vero | vero
+       11 0.43 0.09      4.0        0.50 vaccinia virus (strain copenhagen), vero cell culture |
+       22 0.38 0.04     38.0        0.29 vaccinia virus (strain copenhagen). culture vero | vero
+       23 0.43 0.10     38.0        0.29 vaccinia virus (strain copenhagen). culture vero | vero
+       15 0.43 0.10     38.0        0.29 vaccinia virus (strain copenhagen). culture vero | vero
+        6 0.48 0.15     38.0        0.29 vaccinia virus (strain copenhagen). culture vero | vero
+7a-as-520 0.37 0.05     30.0        0.43 vaccinia virus (strain copenhagen). culture vero, cowpo
+        6 0.45 0.13      4.0        0.50 vaccinia virus (strain copenhagen), vero cell culture |
+001: expected MSE under own beliefs = 1.326e+07 | LB = 1.080e+07 | LB / expected = 0.81
+003: expected MSE under own beliefs = 4.053e+06 | LB = 1.579e+07 | LB / expected = 3.90
+reference: constant prediction at train prior (pred=2743) has expected MSE = 1.783e+07 if test prior = train prior (outlier-free)

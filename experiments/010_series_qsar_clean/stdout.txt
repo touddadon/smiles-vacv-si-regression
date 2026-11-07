@@ -1,0 +1,10 @@
+train rows with real SI: 239 (excluded 10000 placeholders: 81); SI mean 285.7, median 5.8, max 36067
+kinds  train(real) / test: {'not_series': np.int64(220), 'aroyl6': np.int64(16), 'non_aroyl': np.int64(3)} / {'not_series': np.int64(561), 'non_aroyl': np.int64(16), 'aroyl6': np.int64(16), 'aroyl5': np.int64(4)}
+
+LOO on 16 aroyl-hydrazide series rows (raw-SI MSE): constant(c0) 3.371e+06 | descriptor-class means 1.158e+06 (0.34x) | ridge QSAR 1.509e+06 (0.45x)  corr(log) 0.87
+ridge QSAR coefficients (standardized features, log10 SI): {'pi_sum': np.float64(0.22), 'sigma_sum': np.float64(0.46), 'n_ortho': np.float64(-0.77), 'ring_N': np.float64(-0.07)} | intercept 2.10
+
+c0 (train mean of real-SI non-series rows) = 238.3; non-aroyl series sub-class prediction = 185.0
+aroyl6 test predictions: n=16  min 5  median 1273  max 4243 ; rows >1000: 9
+overall test mean prediction 265.8
+corr with 009 predictions: 0.833 ; rows where |010-009|>500: 7

@@ -1,0 +1,16 @@
+class counts and train SI (non-sentinel rows only):
+                        size    mean  median     min     max  n_test
+cls                                                                 
+not_series               219    74.7     5.0     0.0  2324.9     561
+series_aroyl_donor         3    34.3    45.5    11.9    45.5       5
+series_aroyl_mp_halo       4  3625.0  3750.0  2000.0  5000.0       7
+series_aroyl_ortho_sub     4    31.6    38.4     6.1    43.5       1
+series_aroyl_pyridyl       5   135.1   135.1     5.0   200.0       1
+series_non_aroyl           3   149.5   143.6     1.0   303.8      16
+sentinel(10000) train rows inside series: 1
+
+LOO on the 19 real-SI series rows: MSE const(c0=75)=3.0645e+06 | class model=1.0134e+06 | ratio=0.331 | corr=0.85
+rows predicted by the intercept c0: 567 (of which series classes without train data: 6)
+
+class predictions used for test: {'series_non_aroyl': np.float64(119.6), 'series_aroyl_donor': np.float64(50.5), 'series_aroyl_mp_halo': np.float64(2441.6), 'series_aroyl_ortho_sub': np.float64(46.0), 'series_aroyl_pyridyl': np.float64(117.8)} | c0 (rest) = 306.2
+test: mean pred 323.38 (target 323.38), rows with pred>1000: 7, pred range 46.0..2441.6

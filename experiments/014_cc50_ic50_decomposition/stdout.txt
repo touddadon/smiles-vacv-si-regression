@@ -1,0 +1,85 @@
+train rows 320; CC50 318, IC50 239, both 237, real SI 239; CC50-only (placeholder) rows usable by the CC model: 81
+variance decomposition on the 237 rows with both: var logCC 0.415 | var logIC 1.242 | 2cov 0.628 | var logSI 1.031 | corr 0.436
+  [random] seed 42
+  [random] seed 7
+  [random] seed 2024
+  [scaffold-grouped] seed 42
+  [scaffold-grouped] seed 7
+  [scaffold-grouped] seed 2024
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+
+=== Stage A: log-scale skill (R2 vs the in-fold mean of that target) ===
+              cv     target         model   n  spearman     R2
+          random log10 CC50           kNN 318     0.497  0.280
+          random log10 CC50            RF 318     0.576  0.334
+          random log10 CC50           AVG 318     0.562  0.342
+          random log10 IC50           kNN 239     0.644  0.392
+          random log10 IC50            RF 239     0.653  0.460
+          random log10 IC50           AVG 239     0.655  0.456
+          random   log10 SI    direct-kNN 239     0.707  0.433
+          random   log10 SI     direct-RF 239     0.704  0.456
+          random   log10 SI    direct-AVG 239     0.718  0.467
+          random   log10 SI composite-kNN 239     0.703  0.439
+          random   log10 SI  composite-RF 239     0.692  0.455
+          random   log10 SI composite-AVG 239     0.715  0.475
+scaffold-grouped log10 CC50           kNN 318     0.408  0.159
+scaffold-grouped log10 CC50            RF 318     0.468  0.244
+scaffold-grouped log10 CC50           AVG 318     0.473  0.248
+scaffold-grouped log10 IC50           kNN 239     0.610  0.388
+scaffold-grouped log10 IC50            RF 239     0.639  0.438
+scaffold-grouped log10 IC50           AVG 239     0.632  0.443
+scaffold-grouped   log10 SI    direct-kNN 239     0.675  0.433
+scaffold-grouped   log10 SI     direct-RF 239     0.667  0.414
+scaffold-grouped   log10 SI    direct-AVG 239     0.682  0.450
+scaffold-grouped   log10 SI composite-kNN 239     0.664  0.424
+scaffold-grouped   log10 SI  composite-RF 239     0.662  0.431
+scaffold-grouped   log10 SI composite-AVG 239     0.681  0.455
+  source-grouped log10 CC50           kNN 318     0.125 -0.288
+  source-grouped log10 CC50            RF 318     0.243 -0.013
+  source-grouped log10 CC50           AVG 318     0.208 -0.098
+  source-grouped log10 IC50           kNN 239     0.271 -0.007
+  source-grouped log10 IC50            RF 239     0.298  0.146
+  source-grouped log10 IC50           AVG 239     0.285  0.110
+  source-grouped   log10 SI    direct-kNN 239     0.434  0.105
+  source-grouped   log10 SI     direct-RF 239     0.432  0.178
+  source-grouped   log10 SI    direct-AVG 239     0.453  0.182
+  source-grouped   log10 SI composite-kNN 239     0.465  0.200
+  source-grouped   log10 SI  composite-RF 239     0.451  0.213
+  source-grouped   log10 SI composite-AVG 239     0.484  0.246
+
+=== Stage B: raw-SI MSE on the 239 real-SI rows (ratio = const/model; >1 better) ===
+              cv                  model         mse  ratio  mse_no_outlier  ratio_no_outlier  calib_ratio  mean_pred  max_pred
+          random                  const 5727811.077  1.000      325954.743             1.000          NaN    285.980   340.318
+          random                    010 5607624.214  1.021      187319.860             1.740          NaN    260.238  2717.757
+          random             direct-kNN 5700239.619  1.005      314506.912             1.036        1.013    291.346  1695.651
+          random              direct-RF 5673615.598  1.010      291899.523             1.117        1.007    292.056  1259.711
+          random             direct-AVG 5678896.238  1.009      302106.430             1.079        1.010    295.783  1772.897
+          random          composite-kNN 5696994.653  1.005      315729.380             1.032        1.014    291.543  1974.171
+          random           composite-RF 5645652.130  1.015      284843.249             1.144        1.002    281.460  1000.282
+          random          composite-AVG 5663070.723  1.011      301365.230             1.082        1.011    289.891  1861.554
+          random blend_010_compositeAVG 5614632.253  1.020      223579.612             1.458          NaN    275.064  1975.497
+scaffold-grouped                  const 5724001.584  1.000      324794.127             1.000          NaN    284.208   351.440
+scaffold-grouped                    010 5667732.939  1.010      244983.109             1.326          NaN    244.711  2459.325
+scaffold-grouped             direct-kNN 5689838.702  1.006      287147.745             1.131        1.022    265.414  1269.480
+scaffold-grouped              direct-RF 5659415.142  1.011      285995.301             1.136        1.019    258.352   880.585
+scaffold-grouped             direct-AVG 5668490.215  1.010      279313.660             1.163        1.021    259.359  1196.115
+scaffold-grouped          composite-kNN 5687069.563  1.006      285977.140             1.136        1.022    266.049  1277.856
+scaffold-grouped           composite-RF 5649901.129  1.013      277920.368             1.169        1.018    256.129   803.788
+scaffold-grouped          composite-AVG 5649517.213  1.013      263662.110             1.232        1.021    260.664  1330.531
+scaffold-grouped blend_010_compositeAVG 5647052.580  1.014      242717.228             1.338          NaN    252.688  1713.262
+  source-grouped                  const 5773818.187  1.000      357127.113             1.000          NaN    292.512   354.542
+  source-grouped                    010 5760248.107  1.002      335479.868             1.065          NaN    242.065   296.295
+  source-grouped             direct-kNN 5785186.091  0.998      365245.134             0.978        0.993    291.617   872.667
+  source-grouped              direct-RF 5760510.006  1.002      347961.997             1.026        0.990    274.777   779.574
+  source-grouped             direct-AVG 5770220.643  1.001      353570.411             1.010        0.994    274.093   855.322
+  source-grouped          composite-kNN 5765218.581  1.001      357806.695             0.998        0.991    281.830   897.343
+  source-grouped           composite-RF 5750881.860  1.004      337643.511             1.058        0.990    264.427   897.991
+  source-grouped          composite-AVG 5753013.305  1.004      344984.034             1.035        0.994    262.501   857.926
+  source-grouped blend_010_compositeAVG 5751551.623  1.004      335134.758             1.066          NaN    252.283   558.460
+
+HEADLINE (source-grouped, SI=36067 excluded): 010 1.065x | direct-AVG 1.010x | composite-AVG 1.035x | blend_010_compositeAVG 1.066x
+
+GATE for 'composite-AVG': headline 1.035x (need >= 1.1 and > direct-AVG 1.010x), calibration 0.99 (need <= 1.5)
+GATE NOT PASSED -> no submission written (as declared a priori).

@@ -1,0 +1,89 @@
+n=239 real-SI train molecules; SI mean 285.7 median 5.8 max 36067; log10 SI mean 0.93 std 1.03; scaffolds 127, sources 42
+kinds: {'not_series': np.int64(220), 'aroyl6': np.int64(16), 'non_aroyl': np.int64(3)}
+  [random] seed 42
+    link AVG: smear x7.84 | lincal a=59.5 b=9.54 | inner z range 0..300
+    link AVG: smear x14.49 | lincal a=239.7 b=2.08 | inner z range 0..175
+    link AVG: smear x9.26 | lincal a=276.6 b=1.71 | inner z range 0..546
+    link AVG: smear x3.47 | lincal a=7.5 b=3.66 | inner z range 0..462
+    link AVG: smear x7.20 | lincal a=66.3 b=8.00 | inner z range 0..406
+  [random] seed 7
+    link AVG: smear x8.23 | lincal a=115.7 b=6.51 | inner z range 0..264
+    link AVG: smear x11.70 | lincal a=267.7 b=2.09 | inner z range 0..437
+    link AVG: smear x4.06 | lincal a=-5.9 b=4.71 | inner z range 0..540
+    link AVG: smear x9.00 | lincal a=156.2 b=5.55 | inner z range 0..289
+    link AVG: smear x8.81 | lincal a=220.8 b=3.06 | inner z range 0..392
+  [random] seed 2024
+    link AVG: smear x11.05 | lincal a=255.5 b=2.01 | inner z range 0..297
+    link AVG: smear x8.12 | lincal a=214.8 b=2.67 | inner z range 0..696
+    link AVG: smear x6.22 | lincal a=185.0 b=3.91 | inner z range 0..705
+    link AVG: smear x5.10 | lincal a=-3.6 b=4.37 | inner z range 0..520
+    link AVG: smear x7.10 | lincal a=3.1 b=11.74 | inner z range 0..215
+  [scaffold-grouped] seed 42
+    link AVG: smear x9.29 | lincal a=218.1 b=2.70 | inner z range 0..471
+    link AVG: smear x5.57 | lincal a=65.6 b=2.10 | inner z range 0..480
+    link AVG: smear x12.55 | lincal a=245.2 b=2.59 | inner z range 0..442
+    link AVG: smear x9.72 | lincal a=197.1 b=3.41 | inner z range 0..490
+    link AVG: smear x9.47 | lincal a=166.5 b=5.07 | inner z range 0..389
+  [scaffold-grouped] seed 7
+    link AVG: smear x7.56 | lincal a=140.9 b=5.60 | inner z range 0..387
+    link AVG: smear x7.83 | lincal a=186.2 b=3.93 | inner z range 0..519
+    link AVG: smear x6.84 | lincal a=45.5 b=3.71 | inner z range 0..412
+    link AVG: smear x7.19 | lincal a=206.1 b=3.05 | inner z range 0..545
+    link AVG: smear x6.99 | lincal a=157.1 b=4.21 | inner z range 0..501
+  [scaffold-grouped] seed 2024
+    link AVG: smear x8.54 | lincal a=156.1 b=4.39 | inner z range 0..307
+    link AVG: smear x7.02 | lincal a=117.4 b=6.38 | inner z range 0..478
+    link AVG: smear x5.69 | lincal a=-12.9 b=6.27 | inner z range 0..233
+    link AVG: smear x8.20 | lincal a=195.9 b=3.57 | inner z range 0..530
+    link AVG: smear x12.79 | lincal a=260.3 b=2.23 | inner z range 0..426
+  [source-grouped] seed 42
+    link AVG: smear x9.93 | lincal a=242.0 b=2.96 | inner z range 0..436
+    link AVG: smear x5.51 | lincal a=18.1 b=3.75 | inner z range 0..480
+    link AVG: smear x8.74 | lincal a=262.4 b=1.76 | inner z range 0..542
+    link AVG: smear x8.66 | lincal a=114.3 b=7.53 | inner z range 0..239
+    link AVG: smear x6.97 | lincal a=89.5 b=6.70 | inner z range 0..207
+  [source-grouped] seed 7
+    link AVG: smear x10.06 | lincal a=238.6 b=2.67 | inner z range 0..392
+    link AVG: smear x4.55 | lincal a=8.8 b=3.88 | inner z range 0..479
+    link AVG: smear x8.13 | lincal a=190.1 b=4.21 | inner z range 0..591
+    link AVG: smear x11.72 | lincal a=248.2 b=2.60 | inner z range 0..535
+    link AVG: smear x8.13 | lincal a=180.5 b=3.17 | inner z range 0..295
+  [source-grouped] seed 2024
+    link AVG: smear x7.90 | lincal a=291.5 b=1.19 | inner z range 0..736
+    link AVG: smear x5.11 | lincal a=20.9 b=3.91 | inner z range 0..404
+    link AVG: smear x6.93 | lincal a=25.3 b=8.79 | inner z range 0..252
+    link AVG: smear x7.90 | lincal a=170.3 b=5.21 | inner z range 1..331
+    link AVG: smear x6.54 | lincal a=73.7 b=7.95 | inner z range 0..229
+
+=== OOF raw-SI MSE over the 239 real-SI rows (ratio = const MSE / model MSE; >1 is better) ===
+              cv               model         mse  ratio  mse_no_outlier  ratio_no_outlier     exp_mse  calib_ratio  mean_pred  max_pred
+          random               const 5726518.070  1.000      326275.596             1.000         NaN          NaN    285.509   338.486
+          random                 010 5622796.161  1.018      201805.901             1.617         NaN          NaN    256.904  2121.064
+          random           kNN-smear 5967499.984  0.960      641567.807             0.509 6034895.884        0.989    399.165  4629.272
+          random          kNN-lincal 5704129.963  1.004      325499.486             1.002 5572710.250        1.024    297.345  2379.879
+          random            RF-smear 5678101.821  1.009      290913.006             1.122 5709347.978        0.995    234.289  1955.555
+          random           RF-lincal 5674094.544  1.009      296247.091             1.101 5604137.816        1.012    282.361  1198.229
+          random           AVG-smear 5677860.451  1.009      308264.995             1.058 5689785.694        0.998    253.576  2407.065
+          random          AVG-lincal 5676177.483  1.009      307483.755             1.061 5583522.563        1.017    293.396  1776.166
+          random blend_010_AVGlincal 5631450.271  1.017      236563.769             1.379         NaN          NaN    275.150  1771.923
+scaffold-grouped               const 5724835.652  1.000      326217.401             1.000         NaN          NaN    285.488   343.863
+scaffold-grouped                 010 5683811.220  1.007      261950.174             1.245         NaN          NaN    243.136  1737.698
+scaffold-grouped           kNN-smear 5699502.264  1.004      356884.596             0.914 6233688.365        0.914    251.587  2030.480
+scaffold-grouped          kNN-lincal 5691359.862  1.006      299908.879             1.088 5619389.026        1.013    262.440  1028.004
+scaffold-grouped            RF-smear 5638427.064  1.015      281563.255             1.159 5728130.093        0.984    195.608  1248.324
+scaffold-grouped           RF-lincal 5663565.034  1.011      294474.809             1.108 5616375.712        1.008    251.337   743.812
+scaffold-grouped           AVG-smear 5645800.727  1.014      286160.718             1.140 5720104.642        0.987    190.058  1392.565
+scaffold-grouped          AVG-lincal 5671016.232  1.009      292026.207             1.117 5608509.196        1.011    253.042  1058.405
+scaffold-grouped blend_010_AVGlincal 5670547.463  1.010      270114.308             1.208         NaN          NaN    248.089  1086.205
+  source-grouped               const 5735425.460  1.000      333067.927             1.000         NaN          NaN    285.704   348.079
+  source-grouped                 010 5741602.382  0.999      315723.415             1.055         NaN          NaN    233.273   290.896
+  source-grouped           kNN-smear 6087880.928  0.942      690399.475             0.482 6054940.584        1.005    394.830  2679.237
+  source-grouped          kNN-lincal 5755812.416  0.996      341215.565             0.976 5607314.995        1.026    281.049  1016.845
+  source-grouped            RF-smear 5796651.166  0.989      388458.545             0.857 5773819.376        1.004    238.873  1867.989
+  source-grouped           RF-lincal 5724153.290  1.002      316594.401             1.052 5615768.077        1.019    264.171  1045.331
+  source-grouped           AVG-smear 5813222.411  0.987      405405.363             0.822 5729674.032        1.015    252.957  1804.620
+  source-grouped          AVG-lincal 5733757.472  1.000      322545.634             1.033 5601923.533        1.024    265.260  1031.060
+  source-grouped blend_010_AVGlincal 5730716.861  1.001      312144.683             1.067         NaN          NaN    249.266   660.978
+
+GATE for 'blend_010_AVGlincal': scaffold-grouped 1.010x (need >= 1.1), source-grouped 1.001x (need >= 1.1), calibration ratio of its log part 1.02 (need <= 1.5)
+GATE NOT PASSED -> no submission written (as declared a priori).

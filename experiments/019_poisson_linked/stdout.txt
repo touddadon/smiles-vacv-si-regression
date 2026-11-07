@@ -1,0 +1,45 @@
+  [random] seed 42
+  [random] seed 7
+  [random] seed 2024
+   links: {'poisson': (np.float64(162.3), np.float64(1.34)), 'tweedie11': (np.float64(183.0), np.float64(1.15)), 'tweedie15': (np.float64(173.7), np.float64(1.4))}
+  [scaffold-grouped] seed 42
+  [scaffold-grouped] seed 7
+  [scaffold-grouped] seed 2024
+   links: {'poisson': (np.float64(194.0), np.float64(0.86)), 'tweedie11': (np.float64(189.7), np.float64(1.09)), 'tweedie15': (np.float64(186.6), np.float64(1.43))}
+  [source-grouped] seed 42
+  [source-grouped] seed 7
+  [source-grouped] seed 2024
+   links: {'poisson': (np.float64(170.7), np.float64(1.41)), 'tweedie11': (np.float64(199.6), np.float64(1.32)), 'tweedie15': (np.float64(204.1), np.float64(1.28))}
+
+=== raw-SI MSE on v2's 320 rows (cap 2500; ratio = const/model) ===
+              cv            model         mse  ratio  mse_no_outlier  ratio_no_outlier  calib_ratio  mean_pred  max_pred     Epred2
+          random     poisson_none 4158394.261  1.030      115673.049             2.086          NaN     53.663  2151.291  36232.711
+          random   poisson_lincal 4152333.582  1.032      137997.476             1.748        1.003    206.260  2500.000 109965.613
+          random   tweedie11_none 4145469.409  1.033      109073.611             2.212          NaN     48.637  2303.933  43173.211
+          random tweedie11_lincal 4109044.288  1.042      119062.888             2.026        0.993    206.625  2500.000 105484.310
+          random   tweedie15_none 4177578.121  1.025      136484.698             1.768          NaN     39.130  2171.891  29685.193
+          random tweedie15_lincal 4135449.392  1.036      138885.278             1.737        0.999    209.230  2383.826 109278.109
+scaffold-grouped     poisson_none 4206733.951  1.018      151678.354             1.590          NaN     47.219  1300.856  24984.167
+scaffold-grouped   poisson_lincal 4198396.280  1.020      151099.700             1.596        1.014    190.122  1969.460  78618.162
+scaffold-grouped   tweedie11_none 4234808.598  1.011      178977.632             1.348          NaN     34.443  1019.300  13775.398
+scaffold-grouped tweedie11_lincal 4211306.599  1.017      167195.827             1.442        1.019    195.370  2293.392  93531.862
+scaffold-grouped   tweedie15_none 4238627.032  1.010      181897.432             1.326          NaN     34.232  1309.289  18609.766
+scaffold-grouped tweedie15_lincal 4212108.209  1.017      168704.835             1.430        1.018    196.731  1848.115  81539.987
+  source-grouped     poisson_none 4199937.613  1.026      141973.790             1.811          NaN     44.593  2340.685  28519.887
+  source-grouped   poisson_lincal 4265124.325  1.010      211650.117             1.215        1.031    170.439  1156.038  42173.292
+  source-grouped   tweedie11_none 4209748.839  1.023      151485.241             1.698          NaN     32.578  1981.665  19150.384
+  source-grouped tweedie11_lincal 4254052.789  1.013      202469.829             1.270        1.028    175.172   682.559  40349.148
+  source-grouped   tweedie15_none 4242257.447  1.015      182712.962             1.407          NaN     24.769   713.314   6750.540
+  source-grouped tweedie15_lincal 4255033.482  1.012      201480.797             1.276        1.025    177.221   762.787  41480.151
+
+HEADLINE (source-grouped, outlier excluded)  [016 hurdle 1.210 -> LB 1,811,387 | 017 best 1.711]
+  train mean = 213.4; mean-prediction criterion = within 25% -> [160, 267]
+  poisson_none       1.811x  mean pred    44.6 FAILS mean criterion
+  poisson_lincal     1.215x  mean pred   170.4 OK
+  tweedie11_none     1.698x  mean pred    32.6 FAILS mean criterion
+  tweedie11_lincal   1.270x  mean pred   175.2 OK
+  tweedie15_none     1.407x  mean pred    24.8 FAILS mean criterion
+  tweedie15_lincal   1.276x  mean pred   177.2 OK
+
+GATE: best candidate passing the mean criterion = 'tweedie15_lincal' at 1.276x | need > 1.711 | calibration 1.03 (need <= 1.5)
+GATE NOT PASSED -> no submission written (as declared a priori).

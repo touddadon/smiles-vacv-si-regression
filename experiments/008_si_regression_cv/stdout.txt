@@ -1,0 +1,34 @@
+n=239  mean=285.7 median=5.8 std=2382 max=36067  rows>1000: 7  rows>100: 39
+
+== random  (ratio vs in-fold mean; <1 better)
+                   model  shrink  MSE_ratio  MSE_ratio_no_outlier   corr
+             RF log->exp    0.50      0.997                 0.904 -0.115
+             RF log->exp    1.00      1.000                 0.917  0.102
+                  median    0.50      0.999                 0.920 -0.206
+             RF log->exp    0.25      0.998                 0.938 -0.181
+                  median    0.25      0.999                 0.945 -0.206
+                  median    1.00      1.005                 0.965 -0.151
+ExtraTrees raw (no ecfp)    0.25      0.998                 0.989 -0.017
+                  RF raw    0.25      0.998                 1.001 -0.003
+
+== scaffold-grouped  (ratio vs in-fold mean; <1 better)
+                   model  shrink  MSE_ratio  MSE_ratio_no_outlier   corr
+             RF log->exp    0.50      0.997                 0.900 -0.162
+             RF log->exp    1.00      1.000                 0.911  0.115
+                  median    0.50      0.998                 0.913 -0.222
+ExtraTrees raw (no ecfp)    0.25      0.995                 0.918 -0.002
+             RF log->exp    0.25      0.997                 0.936 -0.207
+                  median    0.25      0.998                 0.941 -0.222
+                  median    1.00      1.003                 0.948 -0.140
+                  RF raw    0.25      0.997                 0.959 -0.066
+
+== source-grouped  (ratio vs in-fold mean; <1 better)
+                   model  shrink  MSE_ratio  MSE_ratio_no_outlier   corr
+             RF log->exp    1.00      0.990                 0.819  0.018
+                  median    1.00      0.992                 0.840 -0.142
+             RF log->exp    0.50      0.991                 0.855 -0.185
+                  median    0.50      0.992                 0.859 -0.197
+             RF log->exp    0.25      0.995                 0.914 -0.194
+                  median    0.25      0.995                 0.914 -0.197
+ExtraTrees raw (no ecfp)    0.25      0.998                 0.989 -0.115
+                  RF raw    0.25      1.003                 1.041 -0.143
