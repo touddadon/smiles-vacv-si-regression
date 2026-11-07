@@ -44,10 +44,42 @@ seed-averaged ones, and re-scoring under each cap.
    need a raw-scale correlation of 0.398 to match 016's realised score, which 016 beat us to with only 0.343. The
    cap makes the candidate *safe* without making it *good*. See 017 Finding 5 and experiment 019.
 
-## Candidate produced (not submitted)
-`submission_018_capped.csv` — 017's Poisson clipped at 2500. mean 79.9, median 10.2, max 2500, `E[pred²]` 119,252,
-9 rows changed by the cap. **Prediction on record: 1.75–2.2e6**, i.e. plausibly worse than our current 1,811,387.
-Held back in favour of 019, which addresses the bias rather than the risk.
+## Leaderboard result — **our best, and my prediction was WRONG**
+`submission_018_capped.csv` → **LB 1,621,044.40** (ratio **1.245** vs the best constant 2,018,937).
+Previous best was 016's 1,811,387; this is **10.5% better**. mean 79.9, median 10.2, max 2500, `E[pred²]` 119,252.
+
+**My pre-registered prediction was 1.75–2.2e6. It failed.** Recording the full diagnosis, because the error is more
+instructive than the result:
+
+| | 016 hurdle | 018 capped Poisson |
+|---|---|---|
+| LB | 1,811,387 | **1,621,044** |
+| E[pred] | 226.7 | 79.9 |
+| σ_pred | 346.4 | 336.0 |
+| **implied raw-scale correlation** | **0.342** | **0.597** |
+
+1. **The headline CV metric was telling the truth.** It ranked Poisson 1.811× over the hurdle's 1.210×, and the
+   board agrees (1.245 vs 1.115). The implied correlation nearly doubled, 0.342 → 0.597.
+2. **My bias argument was quantitatively wrong.** I treated the mean deficit as decisive, but
+   `(E[t]−E[p])² = (323.4−79.9)² = 59,292` while the correlation advantage is worth ~233,000 in the `2·E[tp]` term —
+   four times larger. I had implicitly assumed correlation would be comparable across models; it was not.
+3. **The empirical transfer rule beat my theory, and I overrode it.** EXPERIMENTS.md already recorded "~30% of a CV
+   gain materialises" from 016. Applied here: `1.115 × (1 + 0.30 × 0.497) = 1.281` → **1,575,760**, within 3% of the
+   actual 1,621,044. The rule worked; the theoretical argument I preferred to it did not. **Trust the measured
+   transfer rate over mechanism stories.**
+4. **019's "mean prediction within 25% of the training mean" criterion is retracted.** It would have rejected this
+   submission — it rejected exactly the family that turned out best. See 019's README for the retraction.
+5. **The cap itself remains justified**, but for the narrower reason: it bounded an unvalidated 2.24e6 risk at zero
+   measured cost. It is not why this scored well, and 018 Finding 2's counter-example (the one random-CV prediction
+   above 2500 that was right) now looks more significant — the uncapped variant may be better still.
+
+### The big remaining lead: we are 2.5× too timid
+At correlation 0.597 the MSE-optimal prediction spread is `σ_p = ρ·σ_t = 848`; this submission has **336**. The
+MSE-optimal rescale is `k = E[tp]/E[p²] = 2.61`, which would score **≈1,313,000** — inside the honest top 10.
+**That `k` is leaderboard-derived and must never go into a model** (viability rules). But the under-dispersion is
+real and has an honest cause: the link/scale was calibrated on v2's 320 rows, whose outlier-excluded spread is ~475,
+while the true target's is 1421. **Calibrating the scale on the combined pool (1366 rows, literature-realistic
+dispersion) instead of on v2 alone is not LB-derived and is the obvious next experiment.** Logged as A3.
 
 ## Chemical rationale
 An applicability domain is standard QSAR practice and we already use two forms of it: 010 clips substituent

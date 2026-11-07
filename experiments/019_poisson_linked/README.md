@@ -4,6 +4,22 @@
 **Derives from:** 016 (link), 017 (losses), 018 (cap)
 **Run:** `.venv/bin/python experiments/019_poisson_linked/run.py | tee experiments/019_poisson_linked/stdout.txt`
 
+> ## ⚠️ RETRACTION (after 018's leaderboard result, same day)
+> `submission_018_capped.csv` — which is this experiment's `poisson_none` configuration — scored **LB 1,621,044**,
+> beating 016's 1,811,387 by 10.5% and becoming our best submission. Its implied raw-scale correlation is **0.597**
+> against 016's 0.342.
+>
+> **Therefore the "mean OOF prediction within 25% of the training mean" criterion declared below is WRONG and is
+> retracted.** It rejected the best model we have. The reasoning behind it — that the bias term would dominate —
+> is quantitatively false here: the mean deficit costs 59,292 while the correlation advantage is worth ~233,000.
+>
+> Findings 1 and 2 below stand as measurements (the link really does trade ranking for mean calibration). **Finding
+> 4 is wrong**: the outlier-excluded headline did *not* point the wrong way — it ranked `poisson_none` first and the
+> board agreed. **Finding 3's under-dispersion diagnosis is confirmed and is now the main lead**, but its conclusion
+> that "the remaining gain is in correlation, not calibration" is backwards: at ρ=0.597 the optimal spread is 848
+> versus our 336, so *scale* is exactly where the remaining gain is — just not scale fitted on v2's narrow
+> distribution. See 018's README and backlog A3.
+
 ## Hypothesis
 017's Poisson/Tweedie models rank far better than 016's hurdle (headline 1.711 vs 1.210) but their mean prediction is
 ~45 against a target mean of 213 (train) / 323 (LB probes), and `MSE = Var(t−p) + (E[t]−E[p])²` charges that bias in
